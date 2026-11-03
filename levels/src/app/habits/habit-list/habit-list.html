@@ -36,6 +36,7 @@
 <p aria-live="polite">
   {{ habitsService.doneToday() }} of {{ habitsService.habits().length }}
 </p>
+<p aria-live="polite">{{ habitsService.totalExp() }} EXP </p>
 
 @if (habitsService.habits().length === 0) {
   <p>No habits yet. Add one above</p>

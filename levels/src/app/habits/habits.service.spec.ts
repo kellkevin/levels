@@ -30,4 +30,13 @@ describe('HabitsService', ()=> {
       service.toggleToday(id);
       expect(service.doneToday()).toBe(0);
      });
+
+  it('adds EXP when checked and removes it when unchecked', () => {
+      service.add('Stretch');
+      const id = service.habits()[0].id;
+      service.toggleToday(id);
+      expect(service.totalExp()).toBe(10);
+      service.toggleToday(id);
+      expect(service.totalExp()).toBe(0);
+    })
   });

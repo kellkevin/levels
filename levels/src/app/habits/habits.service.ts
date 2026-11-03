@@ -3,6 +3,7 @@ import { Service, inject, signal, computed } from '@angular/core';
 import { Habit, HabitKind } from './habit.model';
 import { HabitStorage } from './habit-storage';
 import { localDateKey } from './date';
+import { expForHabit } from './exp';
 
 
 @Service()
@@ -13,6 +14,10 @@ export class HabitsService {
   readonly doneToday = computed(() =>
     this.habits().filter(h => h.completedDates.includes(this.today)).length
   );
+
+  readonly totalExp = computed(() => 
+    this.habits().reduce((sum, h) => sum + expForHabit(h), 0)
+  ); 
  
   private readonly storage = inject(HabitStorage);
   readonly habits = signal<Habit[]>(this.storage.load());
