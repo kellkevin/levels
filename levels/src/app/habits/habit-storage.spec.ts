@@ -29,7 +29,7 @@ describe('HabitStorage', () => {
 
   it('round-trips saved habits', () => {
   const habits: Habit[] = [
-    { id: '1', name: 'Stretch', kind: 'build', completedDates: ['2026-10-25'] },
+    { id: '1', name: 'Stretch', kind: 'build', completedDates: ['2026-10-25'], effort: 'medium' },
   ];
   storage.save(habits);
   expect(storage.load()).toEqual(habits);

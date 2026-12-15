@@ -1,6 +1,6 @@
 // habits.service.ts
 import { Service, inject, signal, computed } from '@angular/core';
-import { Habit, HabitKind } from './habit.model';
+import { Habit, HabitKind, Effort } from './habit.model';
 import { HabitStorage } from './habit-storage';
 import { localDateKey } from './date';
 import { expForHabit } from './exp';
@@ -26,13 +26,17 @@ export class HabitsService {
     return localDateKey(); 
   }
 
-  add(name: string, kind: HabitKind = 'build') {
+   add(name: string, kind: HabitKind = 'build', effort: Effort ='easy') {
     this.habits.update(list => [
       ...list,
-      { id: crypto.randomUUID(), name, completedDates: [],  kind },
+      { id: crypto.randomUUID(), name, completedDates: [],  kind, effort},
     ]);
+
+    console.log("effort", effort);
     this.persist();
   }
+
+  
 
   toggleToday(id: string) {
     this.habits.update(list => list.map(h => h.id !== id ? h : {

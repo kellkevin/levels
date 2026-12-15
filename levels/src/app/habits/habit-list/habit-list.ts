@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { HabitsService } from '../habits.service';
-import { Habit, HabitKind } from '../habit.model';
+import { Habit, HabitKind, Effort } from '../habit.model';
 
 @Component({
   selector: 'app-habit-list',
@@ -13,10 +13,12 @@ export class HabitList {
 
   protected readonly newKind = signal<HabitKind>('build');
 
+  protected readonly newEffort = signal<Effort>('easy');
+
   protected add() {
     const name = this.newName().trim();
     if (!name) return;
-    this.habitsService.add(name, this.newKind());
+    this.habitsService.add(name, this.newKind(), this.newEffort());
     this.newName.set('');
   }
 

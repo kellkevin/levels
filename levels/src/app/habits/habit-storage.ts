@@ -8,7 +8,13 @@ export class HabitStorage{
 	load(): Habit[] {
 		try {
 			const raw = localStorage.getItem(KEY);
-			return raw ? (JSON.parse(raw) as Habit[]) : [];
+			// return raw ? (JSON.parse(raw) as Habit[]) : [];
+			const parsed = raw ? (JSON.parse(raw) as Partial<Habit>[]) : [];
+			return parsed.map(h => ({
+				...h,
+				kind: h.kind ?? 'build',
+				effort: h.effort ?? 'easy',
+			}) as Habit);
 		} catch {
 			return [];
 		}

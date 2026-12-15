@@ -30,6 +30,13 @@
   name="kind"
   />bad
   </label>
+  <label for="effort">Effort</label>
+  <select id="effort" #effortSelect (change)="newEffort.set($any(effortSelect.value))">
+      <option value="easy" selected>Easy (10 EXP)</option>
+      <option value="medium">Medium (40 EXP)</option>
+      <option value="hard">Hard (90 EXP)</option>">
+  </select>
+  <span>{{effortSelect.value}}</span>
 <button type="button"
         (click)="add()"
         >Add habit</button>

@@ -1,7 +1,13 @@
-import { Habit } from './habit.model';
+import { Effort, Habit } from './habit.model';
 
-export const EXP_PER_CHECK = 10;
+
+export const EXP_BY_EFFORT: Record<Effort, number> = {
+	easy: 10,
+	medium: 40,
+	hard: 90
+}
 
 export function expForHabit(habit: Habit): number {
-	return habit.completedDates.length * EXP_PER_CHECK;
+	return habit.completedDates.length * EXP_BY_EFFORT[habit.effort];
 }
+
