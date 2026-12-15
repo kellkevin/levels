@@ -1,6 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { HabitsService } from '../habits.service';
 import { Habit, HabitKind, Effort } from '../habit.model';
+import {currentStreak} from '../streak';
+
 
 @Component({
   selector: 'app-habit-list',
@@ -24,5 +26,9 @@ export class HabitList {
 
   protected isDone(habit: Habit) {
     return habit.completedDates.includes(this.habitsService.today);
+  }
+
+  protected streak(habit: Habit) {
+    return currentStreak(habit.completedDates, this.habitsService.today);
   }
 }

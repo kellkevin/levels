@@ -57,6 +57,9 @@
                  (change)="habitsService.toggleToday(habit.id)"
                  />
             {{ habit.name}}
+            @if(streak(habit) > 0) {
+              <span class="streak"> {{ streak(habit) }} day streak</span>
+            }
             {{ habit.kind}}
         </label>
       </li>
