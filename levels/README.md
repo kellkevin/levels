@@ -8,11 +8,16 @@ ongoing Angular project.
 Angular (latest) · TypeScript · RxJS · Signals · Jasmine/Karma · WCAG/AODA-conscious UI
 
 ## Current status
-In progress. First slice: add, list, and check off daily habits (local state only).
+
+HERE COMES A NEW SUBDOMAIN! YOU MUST CRUSH THEM! 
+Project Levels will live here for now: https://levels.kellkev.in/
+
+Easy, Medium, and Hard, weights for Levels are live. So is Good / Bad habits. 
 
 ## Roadmap
-- Good/bad habit types
 - EXP and streaks
+- better UI
+- an API for Project Levels itself
 - Later: levels, accountability features, mobile build via Capacitor
 
 ## Why this exists
